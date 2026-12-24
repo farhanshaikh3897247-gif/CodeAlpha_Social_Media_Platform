@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="CONNECT - Share moments and connect with people.">
+    <title>CONNECT | Social Media</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="brand">
+            <span class="brand-icon">C</span>
+            CONNECT
+        </div>
+
+        <nav class="navigation">
+            <button class="nav-link active" data-view="home">
+                <span>⌂</span> Home
+            </button>
+            <button class="nav-link" data-view="explore">
+                <span>⌕</span> Explore
+            </button>
+            <button class="nav-link" data-view="profile">
+                <span>◎</span> My Profile
+            </button>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="sidebar-user">
+                <img id="sidebarAvatar" src="" alt="Profile">
+                <div>
+                    <strong id="sidebarName">Loading...</strong>
+                    <small id="sidebarUsername"></small>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main content -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1 id="pageTitle">Home Feed</h1>
+                <p>Discover what's happening around you.</p>
+            </div>
+
+            <div class="topbar-user">
+                <span class="online-dot"></span>
+                <span>Online</span>
+            </div>
+        </header>
+
+        <!-- Home View -->
+        <section id="homeView" class="view">
+
+            <div class="feed-layout">
+
+                <div class="feed-column">
+
+                    <!-- Stories -->
+                    <section class="stories-section">
+                        <h2>Discover people</h2>
+                        <div class="stories" id="stories"></div>
+                    </section>
+
+                    <!-- Create post -->
+                    <section class="create-post card">
+                        <div class="create-header">
+                            <img id="createAvatar" src="" alt="You">
+                            <textarea id="postCaption"
+                                placeholder="What's on your mind?"
+                                rows="2"></textarea>
+                        </div>
+
+                        <input type="url" id="postImage"
+                            placeholder="Optional image URL (https://...)">
+
+                        <div class="create-footer">
+                            <span class="muted">Share something with the community.</span>
+                            <button class="primary-btn" id="publishBtn">
+                                + Publish
+                            </button>
+                        </div>
+                    </section>
+
+                    <!-- Feed -->
+                    <div class="feed-heading">
+                        <h2>Latest Posts</h2>
+                        <span>Community feed</span>
+                    </div>
+
+                    <div id="feed" class="feed"></div>
+
+                </div>
+
+                <!-- Right panel -->
+                <aside class="right-panel">
+
+                    <section class="card welcome-card">
+                        <span class="welcome-label">YOUR COMMUNITY</span>
+                        <h2>Make meaningful connections.</h2>
+                        <p>Discover new people, share your moments and stay connected.</p>
+                    </section>
+
+                    <section class="card suggestions-card">
+                        <div class="section-heading">
+                            <h3>People to follow</h3>
+                            <span>Suggestions</span>
+                        </div>
+                        <div id="suggestions"></div>
+                    </section>
+
+                </aside>
+
+            </div>
+
+        </section>
+
+        <!-- Explore View -->
+        <section id="exploreView" class="view hidden">
+            <div class="card explore-card">
+                <h2>Explore Community</h2>
+                <p>Find people and discover new profiles.</p>
+
+                <input type="search" id="searchUsers"
+                    placeholder="Search by name or username...">
+
+                <div id="exploreUsers" class="explore-users"></div>
+            </div>
+        </section>
+
+        <!-- Profile View -->
+        <section id="profileView" class="view hidden">
+            <div id="profileContent"></div>
+        </section>
+
+    </main>
+
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
